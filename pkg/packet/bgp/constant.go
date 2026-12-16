@@ -218,15 +218,17 @@ func (f FragmentFlag) String() string {
 
 type DECNumOp uint8
 
+// The lt, gt and eq bits follow Table 1 of RFC 8955 Section 4.2.1.1: all
+// three unset is false and all three set is true.
 const (
-	DEC_NUM_OP_TRUE   DECNumOp = iota // true always with END bit set
+	DEC_NUM_OP_FALSE  DECNumOp = iota // false always with END bit set
 	DEC_NUM_OP_EQ              = 0x01
 	DEC_NUM_OP_GT              = 0x02
 	DEC_NUM_OP_GT_EQ           = 0x03
 	DEC_NUM_OP_LT              = 0x04
 	DEC_NUM_OP_LT_EQ           = 0x05
 	DEC_NUM_OP_NOT_EQ          = 0x06
-	DEC_NUM_OP_FALSE           = 0x07 // false always with END bit set
+	DEC_NUM_OP_TRUE            = 0x07 // true always with END bit set
 	DEC_NUM_OP_OR              = 0x00
 	DEC_NUM_OP_AND             = 0x40
 	DEC_NUM_OP_END             = 0x80
@@ -241,7 +243,7 @@ var DECNumOpNameMap = map[DECNumOp]string{
 	DEC_NUM_OP_LT_EQ:  "<=",
 	DEC_NUM_OP_NOT_EQ: "!=",
 	DEC_NUM_OP_FALSE:  "false",
-	// DEC_NUM_OP_OR:   " ", // duplicate with DEC_NUM_OP_TRUE
+	// DEC_NUM_OP_OR:   " ", // duplicate with DEC_NUM_OP_FALSE
 	DEC_NUM_OP_AND: "&",
 	DEC_NUM_OP_END: "E",
 }

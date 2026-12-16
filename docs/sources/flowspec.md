@@ -226,18 +226,18 @@ families support types 1-13 and L2VPN FlowSpec family supports types 1-24.
 
 **Note:** For the decimal type values (e.g., `port`), you can combine the
 following operators and the reserved values. The following complies with
-[draft-ietf-idr-rfc5575](https://tools.ietf.org/html/draft-ietf-idr-rfc5575bis-06#section-4.2.3).
+Table 1 of [RFC8955](https://tools.ietf.org/html/rfc8955#section-4.2.1.1).
 
 | lt   | gt   | eq   | Operator/Value                                     |
 | ---- | ---- | ---- | -------------------------------------------------- |
-| 0    | 0    | 0    | `true` (no operator and independent of the value)  |
+| 0    | 0    | 0    | `false` (no operator and independent of the value) |
 | 0    | 0    | 1    | ==                                                 |
 | 0    | 1    | 0    | \>                                                 |
 | 0    | 1    | 1    | \>=                                                |
 | 1    | 0    | 0    | \<                                                 |
 | 1    | 0    | 1    | \<=                                                |
 | 1    | 1    | 0    | !=                                                 |
-| 1    | 1    | 1    | `false` (no operator and independent of the value) |
+| 1    | 1    | 1    | `true` (no operator and independent of the value)  |
 
 **Note:** For the bitmask operand, RFC5575 says "=value" and "value" is the
 different in the bitwise match operation. With "=value", it is evaluated as

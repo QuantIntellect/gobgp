@@ -1193,6 +1193,30 @@ func Test_NewFlowSpecComponentItemLength(t *testing.T) {
 	assert.Equal(t, 8, item.Len())
 }
 
+func Test_FlowSpecNumericOpTrueFalse(t *testing.T) {
+	// RFC 8955 Section 4.2.1.1, Table 1: lt=0 gt=0 eq=0 is false and
+	// lt=1 gt=1 eq=1 is true.
+	for _, tc := range []struct {
+		rule string
+		wire []byte
+		str  string
+	}{
+		{"destination-port true", []byte{byte(FLOW_SPEC_TYPE_DST_PORT), 0x87, 0x00}, "[destination-port: true]"},
+		{"destination-port false", []byte{byte(FLOW_SPEC_TYPE_DST_PORT), 0x80, 0x00}, "[destination-port: false]"},
+	} {
+		cs, err := ParseFlowSpecComponents(RF_FS_IPv4_UC, tc.rule)
+		require.NoError(t, err)
+		require.Len(t, cs, 1)
+		buf, err := cs[0].Serialize()
+		require.NoError(t, err)
+		assert.Equal(t, tc.wire, buf, tc.rule)
+
+		c := &FlowSpecComponent{}
+		require.NoError(t, c.DecodeFromBytes(tc.wire))
+		assert.Equal(t, tc.str, c.String())
+	}
+}
+
 func Test_LinkBandwidthExtended(t *testing.T) {
 	assert := assert.New(t)
 	exts := make([]ExtendedCommunityInterface, 0)
